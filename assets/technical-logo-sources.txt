@@ -1,0 +1,11 @@
+Software artwork used for identification. Trademarks belong to their respective owners.
+ArcGIS Pro: https://library.columbia.edu/content/dam/techtools/software/arcgis%20pro%20600x600.png
+QGIS: https://qgis.org/styleguide/visual/qgis-icon128.png
+eCognition: https://d21wzbwgz8tkn8.cloudfront.net/userfiles/product/images/56/92/14/569214_1_medium.jpg
+ENVI: https://s3.amazonaws.com/beta-img.b2bstack.net/uploads/production/product/product_image/2463/ENVI.jpg
+SNAP: ESA official branding image, https://www.esa.int/var/esa/storage/images/esa_multimedia/images/2022/05/snap_toolbox/24077893-1-eng-GB/SNAP_toolbox_pillars.jpg
+Google Earth Pro: https://images.squarespace-cdn.com/content/v1/6196da1ef3a8e31bd647b7b7/8f6332bf-de30-4521-9fd1-c1fa674276e4/google-earth-pro-icon-2048x2048-lkube3gx.png
+KoboCollect: https://cdn.aptoide.com/imgs/7/5/5/75555c4b7a789ff5bd9f1f94c352bfce_icon.png
+CloudCompare: https://adp.uq.edu.au/files/15282/cloud-compare-logo.jpg
+Metashape: https://www.agisoft.com/brandbook/ (official Metashape Sign)
+Python, OpenStreetMap, Google Earth Engine: existing Simple Icons brand SVGs.

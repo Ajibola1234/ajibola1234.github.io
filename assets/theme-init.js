@@ -1,0 +1,1 @@
+(()=>{try{const saved=localStorage.getItem('aa-portfolio-theme');const mode=saved==='dark'||saved==='light'?saved:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=mode;document.documentElement.style.colorScheme=mode}catch{document.documentElement.dataset.theme='light'}})();
