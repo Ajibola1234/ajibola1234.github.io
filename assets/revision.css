@@ -155,3 +155,21 @@ a:hover{color:var(--teal)}.site-header{background:var(--header);border-color:var
   .technical-stack .tech-group--programming .method-chip{align-self:stretch;min-height:44px}
 }
 .technical-stack .tech-group--skills .method-chip:last-child{grid-column:1/-1}
+
+/* Coursework case studies: responsive parameter, equation and evidence panels. */
+.coursework-detail .article h3{margin:1.55rem 0 .65rem;font-size:1.18rem;line-height:1.35;color:var(--forest)}
+.coursework-detail .article code{overflow-wrap:anywhere;font-size:.88em}
+.coursework-parameters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:1.25rem 0;padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:14px}
+.coursework-parameters div{display:grid;gap:4px;text-align:center;padding:12px 4px;background:var(--cover-bg);border-radius:10px}
+.coursework-parameters strong{font-family:inherit;font-size:1.6rem;color:var(--forest)}.coursework-parameters span{font-size:.85rem;color:var(--muted)}
+.coursework-formula{display:grid;gap:10px;padding:1.15rem;border:1px solid var(--line);background:var(--surface);border-radius:14px;margin:1rem 0;overflow-wrap:anywhere;text-align:center}.coursework-formula>span{font-size:clamp(.95rem,2.1vw,1.3rem);font-weight:700;color:var(--forest);line-height:1.8}.coursework-formula small{color:var(--muted);font-size:.82rem}
+.coursework-demo,.coursework-video{border:1px solid var(--line);background:var(--surface);padding:clamp(10px,2vw,18px);border-radius:14px;margin:1.25rem 0;overflow:hidden}
+.demo-toolbar,.demo-years{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.demo-toolbar{justify-content:space-between;margin-bottom:12px}.demo-years button[aria-pressed="true"]{background:var(--forest);color:var(--surface);border-color:var(--forest)}.demo-frame{margin:0}.demo-frame img,.coursework-video video{display:block;width:100%;height:auto;border-radius:10px;background:#172c2d}.demo-frame figcaption{font-size:.9rem;font-weight:700;margin:10px 0;color:var(--forest)}.coursework-detail .article .demo-note{font-size:.84rem;color:var(--muted);line-height:1.55;margin:.7rem 0 0;text-align:left}.coursework-detail .project-bottom{flex-wrap:wrap;gap:12px}
+@media (max-width:480px){.coursework-parameters{gap:6px;padding:8px}.coursework-parameters strong{font-size:1.3rem}.coursework-parameters span{font-size:.75rem}.demo-toolbar{justify-content:flex-start}.coursework-demo .btn{font-size:.8rem}}
+
+.coursework-video video{aspect-ratio:1600/666;object-fit:contain}.demo-frame img{aspect-ratio:2.63;object-fit:contain;background:var(--cover-bg)}.demo-years .btn[aria-pressed="true"]:hover{background:var(--forest);color:var(--surface)}
+
+/* Additional keyboard-accessible control for reliable seeking. */
+.video-seek{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;margin:14px 0 6px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--cover-bg)}
+.video-seek label{font-size:.87rem;font-weight:700;color:var(--forest);white-space:nowrap}.video-seek input[type="range"]{width:100%;min-width:0;margin:0;accent-color:var(--forest);cursor:pointer}.video-seek output{font-size:.82rem;font-weight:600;white-space:nowrap;color:var(--muted);font-variant-numeric:tabular-nums}.coursework-video .video-load-status{font-size:.78rem;color:var(--muted);text-align:left;margin:6px 0}.coursework-video .video-load-status:empty{display:none}
+@media (max-width:520px){.video-seek{grid-template-columns:1fr auto;gap:8px}.video-seek input[type="range"]{grid-column:1/-1;grid-row:2}.video-seek output{grid-column:2;grid-row:1}}

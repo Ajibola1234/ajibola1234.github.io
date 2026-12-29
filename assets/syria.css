@@ -1,0 +1,38 @@
+.syria-story-frame iframe{height:clamp(490px,65vw,760px)}
+.syria-story-toolbar #syria-open-view{margin-inline-start:auto;white-space:nowrap;font-size:.88rem}
+.syria-story-section .gh-map-note{margin-top:.9rem}
+.syria-formula{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;margin:1.2rem 0}
+.syria-formula>div{border:1px solid var(--line);border-radius:.7rem;background:var(--tint);padding:.9rem;display:flex;flex-direction:column;gap:.45rem}
+.syria-formula strong{color:var(--teal);font-size:1.05rem}
+.syria-formula span{font-size:.92rem;line-height:1.4;color:var(--muted)}
+.syria-area-panel{background:var(--tint);border:1px solid var(--line);padding:clamp(1rem,2vw,1.5rem);border-radius:1rem;margin:1.5rem 0}
+.syria-area-head h3{margin:0 0 .4rem}.syria-area-head p{font-size:.91rem;margin:0 0 1rem}
+.syria-years{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:1.4rem}
+.syria-years button{font:inherit;font-weight:650;font-size:.85rem;padding:.45rem .7rem;border:1px solid var(--line);border-radius:.5rem;background:var(--surface);color:var(--ink);cursor:pointer}
+.syria-years button[aria-pressed=true]{background:#176e64;border-color:#176e64;color:#fff}
+.syria-years button:focus-visible{outline:2px solid #d29832;outline-offset:3px}
+.syria-chart{display:grid;gap:1.05rem}
+.syria-chart-label{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem;font-size:.83rem;font-weight:650}
+.syria-chart-label strong{font-variant-numeric:tabular-nums;font-weight:650;text-align:right}
+.syria-chart-track{height:13px;border-radius:20px;background:var(--line);position:relative;margin-top:.35rem}
+.syria-chart-fill{position:absolute;height:100%;left:0;top:0;border-radius:20px;background:#d18b42;transition:width .35s ease,background .2s ease}
+.syria-chart-fill.syria-positive{background:#319378}
+.syria-baseline{position:absolute;left:33.3333%;top:-3px;bottom:-3px;border-left:2px solid var(--muted);opacity:.85}
+.syria-chart-axis{display:flex;justify-content:space-between;font-size:.72rem;color:var(--muted);margin-top:.8rem}
+.syria-table th,.syria-table td{white-space:nowrap;min-width:3.5rem}
+.syria-notebooks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
+.syria-resource{display:grid;grid-template-columns:1fr auto;align-content:center;gap:.3rem .6rem;padding:1rem;border-radius:.75rem;border:1px solid var(--line);background:var(--tint);text-decoration:none;color:var(--ink)}
+.syria-resource strong{font-size:1.02rem;color:var(--teal)}
+.syria-resource span:not(.arr){grid-column:1/2;font-size:.82rem;color:var(--muted)}
+.syria-resource .arr{grid-column:2;grid-row:1/3;align-self:center}
+.syria-resource:hover{border-color:var(--teal)}
+@media(max-width:720px){.syria-story-toolbar #syria-open-view{margin-inline-start:0;flex-basis:100%}.syria-story-frame iframe{height:570px}.syria-formula,.syria-notebooks{grid-template-columns:1fr}.syria-chart-label{font-size:.78rem}}
+@media(prefers-reduced-motion:reduce){.syria-chart-fill{transition:none}}
+
+/* The externally hosted StoryMap's chapter menu needs a wider viewport than the article.
+   Keep the real embedded view at desktop width and fit it into the portfolio. */
+.syria-story-section{box-sizing:border-box;width:min(94vw,1600px);max-width:none;position:relative;left:50%;transform:translateX(-50%);margin-inline:0}
+.syria-story-frame{height:clamp(530px,65vw,760px);overflow:auto;position:relative}
+.syria-story-canvas{position:relative;width:100%;height:100%;overflow:hidden}
+.syria-story-canvas iframe{display:block;width:100%;height:100%;max-width:none;max-height:none;transform-origin:top left;border:0}
+@media(max-width:720px){.syria-story-section{width:calc(100vw - 24px);padding:1rem}.syria-story-frame{height:570px}}

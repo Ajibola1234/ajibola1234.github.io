@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>San Donà di Piave | Normal Conditions</title><link rel="stylesheet" href="leaflet-local/leaflet.css"><script src="leaflet-local/leaflet.js"></script><style>.leaflet-container{background:#e8efeb}.leaflet-control-layers{max-height:70vh;overflow:auto}.leaflet-tooltip{font-size:13px;font-family:system-ui,sans-serif}.leaflet-control-attribution{font-size:10px}</style>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_0a55cd82c78174de45065626f5de4a87 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_0a55cd82c78174de45065626f5de4a87" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_0a55cd82c78174de45065626f5de4a87 = L.map(
+                "map_0a55cd82c78174de45065626f5de4a87",
+                {
+                    center: [45.62768398351008, 12.59730646992532],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 12,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_a6cfc89d87a447d7a6a55b39b229deaa = L.tileLayer(
+                "https://mt1.google.com/vt/lyrs=s\u0026x={x}\u0026y={y}\u0026z={z}",
+                {
+  "minZoom": 0,
+  "maxZoom": 21,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "Google",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_a6cfc89d87a447d7a6a55b39b229deaa.addTo(map_0a55cd82c78174de45065626f5de4a87);
+        
+    
+        function geo_json_736c5b9f600f3e97f6bb8f2901f2387c_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "#fc8d59", "fillColor": "#fc8d59", "fillOpacity": 0.35, "weight": 1};
+            }
+        }
+
+        function geo_json_736c5b9f600f3e97f6bb8f2901f2387c_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_736c5b9f600f3e97f6bb8f2901f2387c = L.geoJson(null, {
+                onEachFeature: geo_json_736c5b9f600f3e97f6bb8f2901f2387c_onEachFeature,
+            
+                style: geo_json_736c5b9f600f3e97f6bb8f2901f2387c_styler,
+            ...{
+}
+        });
+
+        function geo_json_736c5b9f600f3e97f6bb8f2901f2387c_add (data) {
+            geo_json_736c5b9f600f3e97f6bb8f2901f2387c
+                .addData(data);
+        }
+            geo_json_736c5b9f600f3e97f6bb8f2901f2387c_add({"bbox": [12.514463, 45.59100899999999, 12.635924, 45.670332], "features": [{"bbox": [12.514463, 45.59100899999999, 12.635924, 45.670332], "geometry": {"coordinates": [[[12.528657, 45.643897], [12.525727, 45.644589], [12.520998, 45.647864], [12.520314, 45.647893999999994], [12.519367, 45.653162], [12.520129000000003, 45.654524], [12.521268, 45.660292000000005], [12.521263, 45.663304], [12.521725, 45.664431], [12.52468, 45.66751299999999], [12.528336000000001, 45.666275999999996], [12.532528, 45.667801000000004], [12.542892, 45.668285], [12.544895, 45.667608], [12.544819, 45.665243999999994], [12.545725, 45.662409], [12.550931, 45.66195], [12.554907, 45.666568000000005], [12.556393011426573, 45.666225993572986], [12.556812, 45.666538], [12.558707343856426, 45.66508881247047], [12.562253, 45.66498399999999], [12.564223, 45.667997], [12.566043000000002, 45.66680699999999], [12.570343, 45.668457000000004], [12.574989, 45.665493000000005], [12.579992756297413, 45.66773146855861], [12.580575, 45.670332], [12.585681, 45.669083], [12.588564, 45.665126], [12.586588, 45.662116], [12.590924, 45.658564999999996], [12.597122, 45.662364999999994], [12.599105, 45.666002999999996], [12.602985, 45.66571900000002], [12.604798, 45.662609], [12.610484528016926, 45.66155972975958], [12.614783000000001, 45.66582100000001], [12.617331, 45.663276999999994], [12.619938000000001, 45.657861], [12.619312, 45.654316], [12.619679002679016, 45.653174286446365], [12.6215, 45.65331], [12.624512, 45.64776899999999], [12.631423, 45.641158], [12.633397, 45.63629900000001], [12.631494000000002, 45.635353999999985], [12.629859000000002, 45.629751], [12.63218, 45.629093999999995], [12.6312, 45.625629999999994], [12.633745, 45.620488], [12.635924, 45.620074], [12.635253, 45.616538], [12.633328, 45.615880999999995], [12.629412, 45.61764399999999], [12.624922, 45.616335], [12.623496, 45.613029999999995], [12.62089, 45.61013799999999], [12.620149, 45.607132], [12.611288, 45.608526999999995], [12.609429, 45.60293300000001], [12.611666000000001, 45.60191799999999], [12.610179, 45.598639999999996], [12.6053293451926, 45.60084011534073], [12.599423853430853, 45.60193351769929], [12.596051000000001, 45.600484], [12.594911, 45.59648299999999], [12.591435, 45.59741799999999], [12.58679, 45.60063899999999], [12.581402000000002, 45.598095], [12.580144000000002, 45.59664699999999], [12.576324242447818, 45.598044225259784], [12.571281, 45.596079], [12.569908, 45.594108999999996], [12.568188000000001, 45.59507299999999], [12.5673, 45.596297], [12.562432942797352, 45.59523184965298], [12.561036, 45.591593], [12.553539, 45.59100899999999], [12.553151, 45.59257999999999], [12.550560837330266, 45.59521206701085], [12.547589, 45.596064000000005], [12.547833000000002, 45.599655999999996], [12.545921, 45.60424], [12.543737, 45.60406], [12.540697, 45.602991], [12.536972, 45.60688], [12.533649, 45.605505], [12.532608, 45.606668], [12.531428000000002, 45.60939199999999], [12.527215, 45.611058], [12.519277, 45.607993], [12.517708, 45.611233], [12.521427908444698, 45.61291885088801], [12.520074, 45.61871199999999], [12.514749, 45.618286999999995], [12.514463, 45.62187599999999], [12.519787, 45.62230000000001], [12.520566971871684, 45.6281467891458], [12.519305, 45.62894699999999], [12.519612, 45.63394499999999], [12.520532000000001, 45.636883000000005], [12.523702, 45.638651], [12.527087, 45.637151], [12.532084000000001, 45.63866399999999], [12.532324000000001, 45.640667999999984], [12.528657, 45.643897]]], "type": "Polygon"}, "id": "3", "properties": {"minutes": 60}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_736c5b9f600f3e97f6bb8f2901f2387c.addTo(map_0a55cd82c78174de45065626f5de4a87);
+        
+    
+        function geo_json_68b4675050fe96d401908feb7497c7b7_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "#fee08b", "fillColor": "#fee08b", "fillOpacity": 0.35, "weight": 1};
+            }
+        }
+
+        function geo_json_68b4675050fe96d401908feb7497c7b7_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_68b4675050fe96d401908feb7497c7b7 = L.geoJson(null, {
+                onEachFeature: geo_json_68b4675050fe96d401908feb7497c7b7_onEachFeature,
+            
+                style: geo_json_68b4675050fe96d401908feb7497c7b7_styler,
+            ...{
+}
+        });
+
+        function geo_json_68b4675050fe96d401908feb7497c7b7_add (data) {
+            geo_json_68b4675050fe96d401908feb7497c7b7
+                .addData(data);
+        }
+            geo_json_68b4675050fe96d401908feb7497c7b7_add({"bbox": [12.52977, 45.600519999999996, 12.620023, 45.660220999999986], "features": [{"bbox": [12.52977, 45.600519999999996, 12.620023, 45.660220999999986], "geometry": {"coordinates": [[[12.535317, 45.61355399999999], [12.534215, 45.616981], [12.530324, 45.619403000000005], [12.52977, 45.62167099999999], [12.532365000000002, 45.628099], [12.531851, 45.630977000000016], [12.533897, 45.631854000000004], [12.533847000000002, 45.63740599999999], [12.532084000000001, 45.63866399999999], [12.533233, 45.645002], [12.53158, 45.6482], [12.532961, 45.657805], [12.533704, 45.658862000000006], [12.540655000000001, 45.659331], [12.546029000000003, 45.65886899999999], [12.54993461900872, 45.65022691243402], [12.552593, 45.650994999999995], [12.556886, 45.658668999999996], [12.560961, 45.660220999999986], [12.565428, 45.65446899999999], [12.568550000000002, 45.656285999999994], [12.569844000000002, 45.659645], [12.576704, 45.659876999999994], [12.579436, 45.657531999999996], [12.584503, 45.654508], [12.590733, 45.658443], [12.592674, 45.655410999999994], [12.592527, 45.650950999999985], [12.593914335562834, 45.64933566917357], [12.599003370835797, 45.64896284793849], [12.600282, 45.651301], [12.605075, 45.65610999999999], [12.607926, 45.653747], [12.608513, 45.651344], [12.606145, 45.64845], [12.60725666774922, 45.6432566275957], [12.612802000000002, 45.643447], [12.616518000000001, 45.64181099999999], [12.615623, 45.633714999999995], [12.613423, 45.63086599999999], [12.611206, 45.631198999999995], [12.605452077355105, 45.62908155184409], [12.604318, 45.626510999999994], [12.604576461477583, 45.62305130850722], [12.613481, 45.62277], [12.615571000000001, 45.623799], [12.619149, 45.62340100000001], [12.620023, 45.622574], [12.619912, 45.618975999999996], [12.604014339213585, 45.61946808553538], [12.602327, 45.61771699999999], [12.605678, 45.612976999999994], [12.605117, 45.609421], [12.598274000000002, 45.60799399999999], [12.596682, 45.60476499999999], [12.593363, 45.606429999999996], [12.591126042765046, 45.60851222936185], [12.590593, 45.607656999999996], [12.589077, 45.60819], [12.58414, 45.60859], [12.579984, 45.605082], [12.57467, 45.605091], [12.572790000000001, 45.60816100000001], [12.569142, 45.607428000000006], [12.568582, 45.603697000000004], [12.567313, 45.60345100000001], [12.562432, 45.600519999999996], [12.555675, 45.604969], [12.555418, 45.60855999999999], [12.551035000000002, 45.610790999999985], [12.544688, 45.609186999999984], [12.543806000000002, 45.61267699999999], [12.540311, 45.61512200000001], [12.535317, 45.61355399999999]]], "type": "Polygon"}, "id": "2", "properties": {"minutes": 45}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_68b4675050fe96d401908feb7497c7b7.addTo(map_0a55cd82c78174de45065626f5de4a87);
+        
+    
+        function geo_json_e4deb3e7f6111dea815e02cdae69ce45_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "#91cf60", "fillColor": "#91cf60", "fillOpacity": 0.35, "weight": 1};
+            }
+        }
+
+        function geo_json_e4deb3e7f6111dea815e02cdae69ce45_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_e4deb3e7f6111dea815e02cdae69ce45 = L.geoJson(null, {
+                onEachFeature: geo_json_e4deb3e7f6111dea815e02cdae69ce45_onEachFeature,
+            
+                style: geo_json_e4deb3e7f6111dea815e02cdae69ce45_styler,
+            ...{
+}
+        });
+
+        function geo_json_e4deb3e7f6111dea815e02cdae69ce45_add (data) {
+            geo_json_e4deb3e7f6111dea815e02cdae69ce45
+                .addData(data);
+        }
+            geo_json_e4deb3e7f6111dea815e02cdae69ce45_add({"bbox": [12.537618, 45.609959999999994, 12.604198000000002, 45.652931], "features": [{"bbox": [12.537618, 45.609959999999994, 12.604198000000002, 45.652931], "geometry": {"coordinates": [[[12.54575, 45.630907], [12.545355281243866, 45.63228618594048], [12.542381, 45.633246], [12.540272, 45.634559], [12.537822, 45.637300999999994], [12.537618, 45.63833199999999], [12.538378, 45.64010600000001], [12.540889, 45.64149299999999], [12.543633000000002, 45.645472000000005], [12.543766000000002, 45.64929999999999], [12.545851, 45.650349], [12.549928, 45.650225000000006], [12.552593, 45.650994999999995], [12.556377, 45.65078799999999], [12.559595, 45.65189199999999], [12.561163, 45.64865199999999], [12.56449, 45.647344999999994], [12.566796, 45.651393999999996], [12.576343656117713, 45.65084301749038], [12.580309, 45.652931], [12.582471, 45.652888999999995], [12.58536, 45.651426], [12.583597, 45.648287], [12.581379537359265, 45.645871991990816], [12.581909, 45.644228000000005], [12.58402664368168, 45.643134109684475], [12.587382, 45.64385399999999], [12.589401829714646, 45.64364733972911], [12.590635, 45.64438200000001], [12.592516, 45.64745099999999], [12.597886, 45.647088999999994], [12.599315000000002, 45.64287499999999], [12.598648557865015, 45.63854756669504], [12.601453, 45.636756], [12.603521, 45.636025999999994], [12.602604, 45.63247], [12.60133, 45.630867], [12.600599, 45.628425], [12.602657000000002, 45.624241999999995], [12.603984, 45.623070999999996], [12.604198000000002, 45.62060099999999], [12.603836000000001, 45.619474], [12.60244, 45.61818799999999], [12.598045, 45.616776], [12.594672, 45.619641], [12.591110000000002, 45.616558], [12.588784, 45.612033], [12.585174, 45.609959999999994], [12.578059, 45.61318200000001], [12.577491457639336, 45.61387778093986], [12.576209, 45.614033], [12.571198, 45.614287999999995], [12.563296, 45.61181], [12.558096, 45.613677], [12.557055062543878, 45.61494669378673], [12.553268999999998, 45.61666400000001], [12.552204665372667, 45.618601257295985], [12.550689, 45.61854099999999], [12.546704000000002, 45.620388999999996], [12.546511, 45.623983999999986], [12.548003, 45.626408999999995], [12.547619866980956, 45.62924449667763], [12.547011, 45.63034699999999], [12.54575, 45.630907]]], "type": "Polygon"}, "id": "1", "properties": {"minutes": 30}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_e4deb3e7f6111dea815e02cdae69ce45.addTo(map_0a55cd82c78174de45065626f5de4a87);
+        
+    
+        function geo_json_4db0c9620a082bd6ac6867b49578720a_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "#1a9850", "fillColor": "#1a9850", "fillOpacity": 0.35, "weight": 1};
+            }
+        }
+
+        function geo_json_4db0c9620a082bd6ac6867b49578720a_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_4db0c9620a082bd6ac6867b49578720a = L.geoJson(null, {
+                onEachFeature: geo_json_4db0c9620a082bd6ac6867b49578720a_onEachFeature,
+            
+                style: geo_json_4db0c9620a082bd6ac6867b49578720a_styler,
+            ...{
+}
+        });
+
+        function geo_json_4db0c9620a082bd6ac6867b49578720a_add (data) {
+            geo_json_4db0c9620a082bd6ac6867b49578720a
+                .addData(data);
+        }
+            geo_json_4db0c9620a082bd6ac6867b49578720a_add({"bbox": [12.550177000000001, 45.61811500000001, 12.591295, 45.645796], "features": [{"bbox": [12.550177000000001, 45.61811500000001, 12.591295, 45.645796], "geometry": {"coordinates": [[[12.560689, 45.62337600000001], [12.559066000000001, 45.62991699999999], [12.554877, 45.629593], [12.55052, 45.630884999999985], [12.550177000000001, 45.634439999999984], [12.551819, 45.635719], [12.553889, 45.641979], [12.555049, 45.642463000000006], [12.557757, 45.64203700000001], [12.567414118625576, 45.643967755054895], [12.57158, 45.645796], [12.574562000000002, 45.64506199999999], [12.578297, 45.642128], [12.581895, 45.642017], [12.584668, 45.64084499999999], [12.585529, 45.637350000000005], [12.584655243221894, 45.63433919770302], [12.587372, 45.632695], [12.590238, 45.630048], [12.591295, 45.628271000000005], [12.589371, 45.62468199999999], [12.589659000000001, 45.62151099999999], [12.583731, 45.62029899999999], [12.581915, 45.619299999999996], [12.578525, 45.61979500000001], [12.57472, 45.61811500000001], [12.572668, 45.61850699999999], [12.571396, 45.619586], [12.571075, 45.623156], [12.569987588833675, 45.62384568101211], [12.56233, 45.62215900000001], [12.560689, 45.62337600000001]]], "type": "Polygon"}, "id": "0", "properties": {"minutes": 15}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_4db0c9620a082bd6ac6867b49578720a.addTo(map_0a55cd82c78174de45065626f5de4a87);
+        
+    
+            var circle_marker_6ec209e0a84fb7ede95615c8e4d15f40 = L.circleMarker(
+                [45.63479420000001, 12.573125700000002],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_0a55cd82c78174de45065626f5de4a87);
+        
+    
+            circle_marker_6ec209e0a84fb7ede95615c8e4d15f40.bindTooltip(
+                `<div>
+                     Pronto soccorso Ospedale San Donà di Piave (other)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2da23203a11643e1fa7bcbfc1b3aaf6f = L.circleMarker(
+                [45.6280342, 12.5742665],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_0a55cd82c78174de45065626f5de4a87);
+        
+    
+            circle_marker_2da23203a11643e1fa7bcbfc1b3aaf6f.bindTooltip(
+                `<div>
+                     Croce Rossa Italiana Comitato di San Donà di Piave (other)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4d10e0a1c89a649b51d5fdca79b9abc7 = L.circleMarker(
+                [45.634640061476645, 12.573449652002063],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_0a55cd82c78174de45065626f5de4a87);
+        
+    
+            circle_marker_4d10e0a1c89a649b51d5fdca79b9abc7.bindTooltip(
+                `<div>
+                     Ospedale di San Donà di Piave (hospital)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e08fa0ca17d448c5884957a26eb361e2 = L.circleMarker(
+                [45.63256720558698, 12.562974465413745],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_0a55cd82c78174de45065626f5de4a87);
+        
+    
+            circle_marker_e08fa0ca17d448c5884957a26eb361e2.bindTooltip(
+                `<div>
+                     Casa di Cura Rizzola (hospital)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_85127e46648e6fb96f7699a0adb5927d = L.circleMarker(
+                [45.6307166, 12.573368],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_0a55cd82c78174de45065626f5de4a87);
+        
+    
+            circle_marker_85127e46648e6fb96f7699a0adb5927d.bindTooltip(
+                `<div>
+                     Farmacia Pilla (pharmacy)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_762abb0ec800e699f1510b094db2f0f4 = L.circleMarker(
+                [45.6434828, 12.5513573],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_0a55cd82c78174de45065626f5de4a87);
+        
+    
+            circle_marker_762abb0ec800e699f1510b094db2f0f4.bindTooltip(
+                `<div>
+                     Quintavalle (pharmacy)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_426a3dbc6059f875681f746ad6b91000 = L.circleMarker(
+                [45.630191599999996, 12.565219100000002],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_0a55cd82c78174de45065626f5de4a87);
+        
+    
+            circle_marker_426a3dbc6059f875681f746ad6b91000.bindTooltip(
+                `<div>
+                     Farmacia Augustini (pharmacy)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e20a2c4d98d7081ab97d677a6639b68c = L.circleMarker(
+                [45.63047559999999, 12.568021900000002],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_0a55cd82c78174de45065626f5de4a87);
+        
+    
+            circle_marker_e20a2c4d98d7081ab97d677a6639b68c.bindTooltip(
+                `<div>
+                     Parafarmacia Sant'Antonio (pharmacy)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_adfeff03e0e9095629342c2fe99cedda = L.circleMarker(
+                [45.64773430000001, 12.5474236],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_0a55cd82c78174de45065626f5de4a87);
+        
+    
+            circle_marker_adfeff03e0e9095629342c2fe99cedda.bindTooltip(
+                `<div>
+                     Farmacia Dr.Max (pharmacy)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_25f5f64388e146422ec67fb3d6d6be74 = L.circleMarker(
+                [45.6307184, 12.5868129],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_0a55cd82c78174de45065626f5de4a87);
+        
+    
+            circle_marker_25f5f64388e146422ec67fb3d6d6be74.bindTooltip(
+                `<div>
+                     Farmacia Dolcetti (pharmacy)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_11757a46547b9760d272f12310931939 = L.circleMarker(
+                [45.61949760000001, 12.5763197],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_0a55cd82c78174de45065626f5de4a87);
+        
+    
+            circle_marker_11757a46547b9760d272f12310931939.bindTooltip(
+                `<div>
+                     Farmacia San Luca (pharmacy)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_bdcbbbca406377b9cb8c0a92b49f323c = L.circleMarker(
+                [45.638777, 12.6074513],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_0a55cd82c78174de45065626f5de4a87);
+        
+    
+            circle_marker_bdcbbbca406377b9cb8c0a92b49f323c.bindTooltip(
+                `<div>
+                     Farmacia Fiorentina (pharmacy)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_84544dbe3f3df59d72516c797d3cc3e4 = L.circleMarker(
+                [45.634906499999985, 12.580485800000002],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_0a55cd82c78174de45065626f5de4a87);
+        
+    
+            circle_marker_84544dbe3f3df59d72516c797d3cc3e4.bindTooltip(
+                `<div>
+                     S. Pio X (pharmacy)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_26492ac8087662aa9c0b0c60f7cffc7f = L.circleMarker(
+                [45.64003679999999, 12.5976625],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_0a55cd82c78174de45065626f5de4a87);
+        
+    
+            circle_marker_26492ac8087662aa9c0b0c60f7cffc7f.bindTooltip(
+                `<div>
+                     Lafarmacia Battistella (pharmacy)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e44d44a8885e7f65ff8544bd6fcf1be2 = L.circleMarker(
+                [45.5956121, 12.6075228],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_0a55cd82c78174de45065626f5de4a87);
+        
+    
+            circle_marker_e44d44a8885e7f65ff8544bd6fcf1be2.bindTooltip(
+                `<div>
+                     nan (pharmacy)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_cd7dd6ad63e515edfbf3a2dec4312a30 = L.circleMarker(
+                [45.64144148784346, 12.566076535137448],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_0a55cd82c78174de45065626f5de4a87);
+        
+    
+            circle_marker_cd7dd6ad63e515edfbf3a2dec4312a30.bindTooltip(
+                `<div>
+                     Farmacia Comunale (pharmacy)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var layer_control_c0ce13196a44a93f39ab469a8c8597fe_layers = {
+                base_layers : {
+                    "Google satellite" : tile_layer_a6cfc89d87a447d7a6a55b39b229deaa,
+                },
+                overlays :  {
+                    "Critical 60 min" : geo_json_736c5b9f600f3e97f6bb8f2901f2387c,
+                    "Critical 45 min" : geo_json_68b4675050fe96d401908feb7497c7b7,
+                    "Critical 30 min" : geo_json_e4deb3e7f6111dea815e02cdae69ce45,
+                    "Critical 15 min" : geo_json_4db0c9620a082bd6ac6867b49578720a,
+                },
+            };
+            let layer_control_c0ce13196a44a93f39ab469a8c8597fe = L.control.layers(
+                layer_control_c0ce13196a44a93f39ab469a8c8597fe_layers.base_layers,
+                layer_control_c0ce13196a44a93f39ab469a8c8597fe_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": new URLSearchParams(location.search).get("preview") === "1",
+  "autoZIndex": true,
+}
+            ).addTo(map_0a55cd82c78174de45065626f5de4a87);
+
+        
+
+L.control.scale({imperial:false}).addTo(map_0a55cd82c78174de45065626f5de4a87);
+
+if (new URLSearchParams(location.search).get("preview") === "1") {
+    const previewMap = map_0a55cd82c78174de45065626f5de4a87;
+    previewMap.scrollWheelZoom.disable();
+    const previewBounds = geo_json_736c5b9f600f3e97f6bb8f2901f2387c.getBounds();
+    const fitOnce = () => {
+        previewMap.invalidateSize();
+        const size = previewMap.getSize();
+        if (size.x < 30 || size.y < 30) return false;
+        previewMap.fitBounds(previewBounds, {padding:[12,12],maxZoom:12});
+        return true;
+    };
+    if (!fitOnce() && window.ResizeObserver) {
+        const observer = new ResizeObserver(() => { if (fitOnce()) observer.disconnect(); });
+        observer.observe(previewMap.getContainer());
+    }
+}
+</script>
+</html>
