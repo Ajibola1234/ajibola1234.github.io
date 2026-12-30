@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#151d22"><meta name="description" content="Explore real 2025 satellite-derived leaf area index estimates and independent spatial validation across Marchfeld, Austria. A GeoAI research project by Ajibola Alade.">
+<meta property="og:title" content="Spatially Robust Leaf Area Index Estimation Using Sentinel-2 and Artificial Neural Networks for Agricultural Monitoring in Marchfeld, Austria"><meta property="og:description" content="From satellite reflectance to an interactive, spatially validated ANN canopy atlas.">
+<title>Spatially Robust Leaf Area Index Estimation Using Sentinel-2 and Artificial Neural Networks for Agricultural Monitoring in Marchfeld, Austria</title>
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css"><link rel="stylesheet" href="styles.css?v=5">
+<script defer src="vendor/leaflet/leaflet.js"></script><script defer src="assets/atlas-data.js"></script><script defer src="app.js?v=4"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <nav aria-label="Dashboard sections"><a href="#explore" class="nav-link active">Map dashboard</a><a href="#season" class="nav-link">Seasonal results</a><a href="#validation" class="nav-link">Model validation</a><a href="#methodology" class="nav-link">Methodology</a></nav>
+    <div class="author"><span>Ajibola Alade<small>Copernicus Master in Digital Earth</small></span></div>
+  </div>
+</header>
+<main>
+<section class="container atlas-section" id="explore" aria-labelledby="page-title">
+  <div class="dashboard-title">
+    <div><h1 id="page-title">Spatially Robust Leaf Area Index Estimation Using Sentinel-2 and Artificial Neural Networks for Agricultural Monitoring in Marchfeld, Austria</h1><p>Study Period Date: May to August 2025</p></div>
+    <div class="actions"><button id="shareBtn" class="button secondary" type="button">Copy link</button><button id="exportBtn" class="button primary" type="button">Export map PNG</button></div>
+  </div>
+  <div class="overview-summary" aria-label="All-season research overview">
+
+    <div class="summary-metric"><span>Eligible observations</span><strong>20,285</strong></div>
+    <div class="summary-metric"><span>Observation dates</span><strong>11</strong></div>
+    <div class="summary-metric"><span>Spatial test RMSE</span><strong>0.461 <small>m²/m²</small></strong></div>
+    <div class="summary-metric"><span>Spatial test R²</span><strong>0.566</strong></div>
+  </div>
+  <div class="atlas-card">
+    <div class="toolbar">
+      <div class="layer-control" role="group" aria-label="Map layer">
+        <button data-layer="ann" aria-pressed="true" class="layer-btn active">ANN estimate</button>
+        <button data-layer="ref" aria-pressed="false" class="layer-btn">MODIS reference</button>
+        <button data-layer="res" aria-pressed="false" class="layer-btn">Test residual</button>
+        <button data-layer="partition" aria-pressed="false" class="layer-btn">Validation split</button>
+        <button data-layer="ood" aria-pressed="false" class="layer-btn">Spectral flag</button>
+      </div>
+      <button id="compareBtn" aria-pressed="false" class="button compare-btn" type="button"><span class="split-icon" aria-hidden="true"></span> Compare ANN / MODIS</button>
+    </div>
+    <div class="map-layout">
+      <div class="map-area">
+        <div class="map-panels" id="mapPanels">
+          <div class="map-panel"><div id="map" class="leaflet-map" aria-label="Interactive Marchfeld map"></div><div class="map-label" id="mapLabel">ANN-estimated LAI</div><div class="north-indicator" aria-label="North is up"><span>N</span><i></i></div></div>
+          <div class="map-panel second-panel" id="secondPanel" hidden><div id="compareMap" class="leaflet-map" aria-label="MODIS reference comparison map"></div><div class="map-label">MODIS reference LAI</div><div class="north-indicator" aria-label="North is up"><span>N</span><i></i></div></div>
+        </div>
+        <div class="map-tools">
+          <label for="basemap">Background</label><select id="basemap"><option value="sat" selected>Satellite imagery</option><option value="light">Dark street map</option><option value="none">Grid only</option></select>
+          <label for="opacity">Layer opacity <span id="opacityValue">90%</span></label><input id="opacity" type="range" min="30" max="100" value="90" aria-label="Data layer opacity">
+          <button type="button" class="button compact" id="fitBtn">Reset extent</button>
+        </div>
+        <div class="map-legend" id="legend" aria-live="polite"></div>
+        <div class="timeline">
+          <div class="timeline-top"><div><span class="small-label">Observation window start</span><strong id="dateText">30 Jun 2025</strong></div><div class="play-controls"><button class="icon-btn" id="prevBtn" aria-label="Previous observation" type="button">‹</button><button class="play-btn" id="playBtn" aria-label="Play dates" type="button"><span id="playIcon">▶</span> <span id="playText">Play</span></button><button class="icon-btn" id="nextBtn" aria-label="Next observation" type="button">›</button></div></div>
+          <input type="range" id="dateRange" min="0" max="10" value="5" step="1" aria-label="Observation date">
+          <div id="dateTicks" class="date-ticks"></div>
+        </div>
+      </div>
+      <aside class="inspector" aria-label="Selected date and cell summary">
+        <div class="inspector-top"><div class="inspector-heading"><h2>Observation summary</h2><span class="status-pill" id="coverageBadge">High coverage</span></div><div class="observation-picker"><label for="dateSelect">Date</label><select id="dateSelect" aria-label="Select observation date"></select></div></div>
+        <div class="inspector-block">
+          <h3>Canopy estimate</h3>
+          <table class="metric-table" aria-label="Canopy estimate summary"><tbody>
+            <tr><th id="statLabel" scope="row">Median ANN LAI</th><td><strong id="dateMedian">–</strong> <span class="inline-unit" id="statUnit">m²/m²</span></td></tr>
+            <tr id="secondaryStat"><th id="secondaryLabel" scope="row">Median MODIS LAI</th><td><strong id="secondaryMedian">–</strong> <span class="inline-unit">m²/m²</span></td></tr>
+          </tbody></table>
+          <p class="helper" id="statContext">ANN and reference medians use their respective available cells.</p>
+        </div>
+        <div class="inspector-block">
+          <h3>Data availability</h3>
+          <table class="metric-table" aria-label="Data availability"><tbody>
+            <tr><th scope="row">Eligible grid cells</th><td id="eligibleN">–</td></tr>
+            <tr><th scope="row">Valid MODIS reference</th><td id="refN">–</td></tr>
+            <tr><th scope="row">Coverage of observed grid</th><td id="coverageText">–</td></tr>
+          </tbody></table>
+          <div class="coverage-track" role="presentation"><span id="coverageBar"></span></div>
+          <p class="helper">Of 2,559 cells observed during the season.</p>
+        </div>
+        <div class="inspector-block">
+          <h3>Spatial test for this date</h3>
+          <table class="metric-table" aria-label="Spatial test results for selected date"><tbody>
+            <tr><th scope="row">Held-out observations</th><td id="testN">–</td></tr>
+            <tr><th scope="row">RMSE (m²/m²)</th><td id="dateRmse">–</td></tr>
+          </tbody></table>
+          <div id="dateWarning" class="notice" hidden></div>
+        </div>
+        <div id="distributionSection" class="inspector-block distribution-section"><div class="distribution-heading"><h3 id="distributionTitle">ANN LAI distribution</h3><span id="distributionN" class="helper"></span></div><div id="distributionChart" class="distribution-chart" aria-label="Distribution of LAI values for the selected date"></div></div>
+        <div class="cell-section">
+          <div class="cell-heading"><h3>Grid cell details</h3><button type="button" id="clearCell" class="text-btn" hidden>Clear</button></div>
+          <div id="cellDetail"><div class="cell-empty"><p>Select a cell for its LAI time series.</p></div></div>
+        </div>
+        <button id="geojsonBtn" class="button secondary download-btn" type="button">Download date GeoJSON</button>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="container analysis-section" id="season" aria-labelledby="season-title">
+  <div class="section-top"><div><h2 id="season-title">Seasonal results</h2><p>Compare LAI and data availability across the eleven observation windows.</p></div><a class="data-link" href="assets/acquisition_quality.csv" download>Download coverage CSV</a></div>
+  <div class="analysis-grid">
+    <article class="chart-card"><div class="chart-heading"><div><h3>Seasonal LAI (m²/m²)</h3><p>Paired held-out ANN and MODIS reference medians</p></div><div class="chart-key"><span><i class="key-ann"></i>ANN</span><span><i class="key-ref"></i>MODIS</span></div></div><div class="canvas-wrap"><canvas id="seasonChart" role="img" aria-label="Line chart of matched held-out median LAI by observation date"></canvas></div></article>
+    <article class="chart-card coverage-card"><div class="chart-heading"><div><h3>Observation coverage</h3><p>Eligible cells relative to the observed grid</p></div></div><div id="coverageChart" class="coverage-chart"></div><p class="chart-note"><strong>24 July:</strong> only 12 cells were available (0.47% coverage). The other missing areas must not be interpreted as low canopy density.</p></article>
+  </div>
+  <article class="chart-card observation-table" id="observationDetails">
+    <div class="observation-table-heading"><h3>Observation table</h3><span>11 dates</span></div>
+    <div class="table-scroll"><table class="data-table" aria-label="Seasonal observation and validation results"><thead><tr><th scope="col">Date</th><th scope="col">Eligible cells</th><th scope="col">Valid reference</th><th scope="col">Coverage</th><th scope="col">Test observations</th><th scope="col">RMSE (m²/m²)</th></tr></thead><tbody id="dateTableBody">
+      <tr data-observation="2025-05-01"><td><a class="date-link" data-table-date="0" href="?date=2025-05-01&amp;layer=ann#explore">1 May 2025</a></td><td>2,558</td><td>2,468</td><td>99.96%</td><td>230</td><td>0.550</td></tr>
+      <tr data-observation="2025-05-13"><td><a class="date-link" data-table-date="1" href="?date=2025-05-13&amp;layer=ann#explore">13 May 2025</a></td><td>2,012</td><td>1,897</td><td>78.6%</td><td>169</td><td>0.685</td></tr>
+      <tr data-observation="2025-05-25"><td><a class="date-link" data-table-date="2" href="?date=2025-05-25&amp;layer=ann#explore">25 May 2025</a></td><td>357</td><td>274</td><td>14.0%</td><td>13</td><td>0.407</td></tr>
+      <tr data-observation="2025-06-06"><td><a class="date-link" data-table-date="3" href="?date=2025-06-06&amp;layer=ann#explore">6 Jun 2025</a></td><td>338</td><td>323</td><td>13.2%</td><td>60</td><td>0.728</td></tr>
+      <tr data-observation="2025-06-18"><td><a class="date-link" data-table-date="4" href="?date=2025-06-18&amp;layer=ann#explore">18 Jun 2025</a></td><td>2,559</td><td>2,258</td><td>100.0%</td><td>220</td><td>0.461</td></tr>
+      <tr data-observation="2025-06-30" class="selected"><td><a class="date-link" data-table-date="5" href="?date=2025-06-30&amp;layer=ann#explore" aria-current="date">30 Jun 2025</a></td><td>2,558</td><td>2,468</td><td>99.96%</td><td>243</td><td>0.315</td></tr>
+      <tr data-observation="2025-07-12"><td><a class="date-link" data-table-date="6" href="?date=2025-07-12&amp;layer=ann#explore">12 Jul 2025</a></td><td>2,318</td><td>1,770</td><td>90.6%</td><td>149</td><td>0.423</td></tr>
+      <tr data-observation="2025-07-24"><td><a class="date-link" data-table-date="7" href="?date=2025-07-24&amp;layer=ann#explore">24 Jul 2025</a></td><td>12</td><td>12</td><td>0.47%</td><td>7</td><td>0.391</td></tr>
+      <tr data-observation="2025-08-05"><td><a class="date-link" data-table-date="8" href="?date=2025-08-05&amp;layer=ann#explore">5 Aug 2025</a></td><td>2,459</td><td>2,299</td><td>96.1%</td><td>234</td><td>0.485</td></tr>
+      <tr data-observation="2025-08-17"><td><a class="date-link" data-table-date="9" href="?date=2025-08-17&amp;layer=ann#explore">17 Aug 2025</a></td><td>2,559</td><td>2,286</td><td>100.0%</td><td>222</td><td>0.279</td></tr>
+      <tr data-observation="2025-08-29"><td><a class="date-link" data-table-date="10" href="?date=2025-08-29&amp;layer=ann#explore">29 Aug 2025</a></td><td>2,555</td><td>2,401</td><td>99.8%</td><td>227</td><td>0.317</td></tr>
+    </tbody></table></div>
+    <p class="chart-note">Select a date to view its map. Coverage is calculated relative to the 2,559 grid cells observed at least once.</p>
+  </article>
+</section>
+
+<section class="container analysis-section" id="validation" aria-labelledby="validation-title">
+  <div class="section-top"><div><h2 id="validation-title">Model validation</h2><p>Performance against MODIS satellite reference, evaluated on spatially separate grid cells.</p></div><a class="data-link" href="assets/test_metrics.csv" download>Download validation CSV</a></div>
+  <div class="validation-layout">
+    <article class="chart-card test-card"><div class="chart-heading"><div><h3>Model comparison</h3><p>Same test observations within each validation scheme. Lower RMSE and MAE are better.</p></div></div><div class="segmented" role="group" aria-label="Validation scheme"><button class="active" data-scheme="spatial" aria-pressed="true">Spatial holdout</button><button data-scheme="random" aria-pressed="false">Grouped random</button></div><div id="modelBars" class="model-bars"></div><div id="modelConclusion" class="model-conclusion"></div></article>
+    <article class="chart-card result-card"><div class="chart-heading"><div><h3>Independent test evidence</h3><p>1,774 cell-date observations · 256 grid cells</p></div></div><div class="validation-figure"><canvas id="parityChart" role="img" aria-label="Scatterplot of 1,774 held-out reference LAI values versus ANN predictions. High LAI tends to be underestimated."></canvas></div><p class="chart-note">LAI errors are measured in m²/m², with residual defined as ANN minus MODIS.</p></article>
+    <article class="chart-card partition-card"><div class="chart-heading"><div><h3>Geographic partition</h3><p>Train, validate and test in separate spatial areas</p></div></div><div class="validation-figure partition-figure"><canvas id="partitionChart" role="img" aria-label="Geographic study grid showing western training cells, validation strip, buffers and eastern spatial test cells."></canvas></div><div id="partitionKey" class="partition-key" aria-label="Geographic partition legend"></div><p class="chart-note">Every observation from a grid cell remains in its assigned split. Buffers were excluded from fitting and model selection.</p><button id="showSplit" class="button secondary" type="button">Inspect partition on map</button></article>
+  </div>
+  <article class="chart-card model-limitations"><h3>Model limitations</h3><p>The results showed that the ANN tended to underestimate dense vegetation. For reference LAI values of 3 or higher, the model recorded an RMSE of 1.329 m²/m² across 84 test observations, with a mean bias of −1.096 m²/m². The spectral range flag identified inputs outside the training range rather than quantifying prediction uncertainty.</p></article>
+</section>
+<section class="method-section" id="methodology">
+  <div class="container method-inner"><div class="method-intro"><h2>Methodology</h2><p>This research prototype connects satellite remote sensing, a transparent neural network, spatial statistics and interactive cartography. The goal is to support regional agricultural canopy monitoring and demonstrate reproducible GeoAI workflows.</p></div>
+  <div class="method-steps">
+    <div class="method-step"><div><h3>Harmonise Earth observation</h3><p>Sentinel-2 surface reflectance, quality-screened MODIS LAI, ESA WorldCover cropland. Aggregate predictors to the actual native reference grid.</p></div></div>
+    <div class="method-step"><div><h3>Learn canopy relationships</h3><p>18,456 valid reference labels. Train a multiband ANN with explicit backpropagation and compare against four regression models.</p></div></div>
+    <div class="method-step"><div><h3>Evaluate in unseen space</h3><p>Keep repeated dates in the same geographic partition, select models using validation only, then evaluate on the eastern spatial holdout.</p></div></div>
+    <div class="method-step"><div><h3>Make the results explorable</h3><p>Geo-referenced predictions in QGIS and Leaflet. Inspect individual observation cells, dates, validation residuals and coverage.</p></div></div>
+  </div></div>
+  <div class="container source-grid"><div><h3>What is LAI?</h3><p>Leaf area index describes leaf surface area relative to ground area. Here, the ANN estimates a MODIS satellite-product reference, which can help describe canopy variability.</p></div><div><h3>Data catalogue</h3><ul><li><a href="https://developers.google.com/earth-engine/datasets/catalog/COPERNICUS_S2_SR_HARMONIZED" target="_blank" rel="noopener">Sentinel-2 L2A Harmonized</a></li><li><a href="https://developers.google.com/earth-engine/datasets/catalog/MODIS_061_MCD15A3H" target="_blank" rel="noopener">MODIS MCD15A3H v6.1</a></li><li><a href="https://developers.google.com/earth-engine/datasets/catalog/ESA_WorldCover_v200" target="_blank" rel="noopener">ESA WorldCover 2021</a></li></ul></div></div>
+</section>
+<footer class="site-footer"><div class="container"><div><span>Research prototype by Ajibola Alade</span></div><div><span>Copernicus Master in Digital Earth</span><span>Geodata Science and AI for Earth Observation</span></div></div></footer>
+</main>
+<div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>
